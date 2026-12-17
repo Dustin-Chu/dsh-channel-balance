@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Channel balance badge",
+    "description": "Shows the current model's channel balance in the composer toolbar: pick any Our Free Model channel (LobsterAI/Qoder/TRAE/Cline/Loomy, ...) and it follows that channel; switching models follows automatically. Standalone Loomy models show Loomy credits. Refreshed every 30 seconds.",
+    "detail": "docs/DETAIL.md"
+  }
+}

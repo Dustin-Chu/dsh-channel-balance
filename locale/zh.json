@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "渠道余额小字",
+    "description": "在输入框工具栏显示当前模型所属渠道的剩余额度：选中 Our Free Model 的任一渠道（LobsterAI/Qoder/TRAE/Cline/Loomy 等）时显示该渠道余额，切换模型自动跟随；选中独立 Loomy 模型时显示 Loomy 积分。每 30 秒自动刷新。",
+    "detail": "docs/DETAIL.md"
+  }
+}

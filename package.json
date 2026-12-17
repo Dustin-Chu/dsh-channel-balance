@@ -1,0 +1,30 @@
+{
+  "name": "dsh-channel-balance",
+  "version": "1.0.0",
+  "description": "Composer badge showing the current model's channel balance — follows Our Free Model channels and standalone Loomy. Requires dsh-our-free-model with at least one channel signed in for OFM balances.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR_USERNAME/dsh-channel-balance.git"
+  },
+  "homepage": "https://github.com/YOUR_USERNAME/dsh-channel-balance#readme",
+  "bugs": { "url": "https://github.com/YOUR_USERNAME/dsh-channel-balance/issues" },
+  "keywords": ["dsh", "dsh-plugin", "balance", "our-free-model", "ofm", "loomy", "composer"],
+  "engines": { "dsh": "^0.3.0-rc.2" },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "docs", "icon.svg", "README.md", "LICENSE"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation"]
+    }
+  }
+}

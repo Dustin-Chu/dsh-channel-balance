@@ -1,0 +1,3 @@
+- insert:
+    - id: channel-balance
+      name: 'dsh-channel-balance'
