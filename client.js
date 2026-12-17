@@ -9,16 +9,6 @@ window.__ModuleLoader__.load({
     const OFM_API = '/__ofm__/balance'
     const REFRESH_MS = 30_000
     const fmt = (n) => (n === null || n === undefined ? '—' : Number(n).toLocaleString('zh-CN'))
-    // Badge text uses the compact form (27K / 1.5M / 88) so the toolbar chip
-    // stays narrow; the full precision is kept in the tooltip (`title`).
-    const abbrev = (n) => {
-      if (n === null || n === undefined || !Number.isFinite(n)) return '—'
-      const whole = Math.round(n)
-      if (Math.abs(whole) >= 1_000_000) return `${(whole / 1_000_000).toFixed(whole >= 10_000_000 ? 0 : 1)}M`
-      if (Math.abs(whole) >= 1000) return `${(whole / 1000).toFixed(whole >= 10_000 ? 0 : 1)}K`
-      const rounded = Math.round(n * 10) / 10
-      return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1)
-    }
 
     // Pure data helpers — NOT hooks. DSH's client-side `modelSelection`
     // projection stores the current choice under `next` and the last
@@ -119,7 +109,7 @@ window.__ModuleLoader__.load({
           // Loomy is also a standalone channel with its own key. If OFM shows
           // it as not signed in but the standalone API has a reading, use that.
           if (provider === 'loomy' && loomy && loomy.ok) {
-            text = `Loomy · ${abbrev(loomy.available)}`
+            text = `Loomy · ${fmt(loomy.available)}`
             title = [
               `可用总额 ${fmt(loomy.available)}`,
               `长期余额 ${fmt(loomy.balance)}`,
@@ -142,7 +132,7 @@ window.__ModuleLoader__.load({
         }
       } else if (isLoomy) {
         if (loomy && loomy.ok) {
-          text = `LOOMY · ${abbrev(loomy.available)}`
+          text = `LOOMY · ${fmt(loomy.available)}`
           title = [
             `可用总额 ${fmt(loomy.available)}`,
             `长期余额 ${fmt(loomy.balance)}`,
