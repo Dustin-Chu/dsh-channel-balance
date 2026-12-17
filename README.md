@@ -32,7 +32,7 @@
 在 DSH 插件管理器里添加本仓库，或用命令行：
 
 ```
-dsh plugin --profile desktop add github:YOUR_USERNAME/dsh-channel-balance
+dsh plugin --profile desktop add github:Dustin-Chu/dsh-channel-balance
 ```
 
 `--profile` 填你实际使用的 profile 名称。装完按提示生效即可，无需重启。
